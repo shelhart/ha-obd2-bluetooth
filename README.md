@@ -51,10 +51,10 @@ If your vehicle parks out of range, you can put a USB Bluetooth adapter on an ex
 
 ## Install
 
-### HACS (custom repository)
+### HACS
 
-1. In HACS, open the ⋮ menu, choose **Custom repositories**, and add `https://github.com/shelhart/ha-obd2-bluetooth` with type **Integration**.
-2. Install **OBD-II Bluetooth (ELM327)** and restart Home Assistant.
+1. In HACS, search for **OBD-II Bluetooth (ELM327)**.
+2. Install it and restart Home Assistant.
 
 ### Manual
 
@@ -74,6 +74,12 @@ You only pair once. After that, Home Assistant reconnects whenever the adapter w
 - **Poll interval**: 5 s by default. Change it under the integration's **Configure** option (2–60 s).
 - **Adapter asleep**: reconnect attempts back off from 15 s up to 5 min. Each failed attempt ties up the radio for about 5 s, which would otherwise disrupt Bluetooth LE scanning for your other devices.
 - **One connection at a time**: while Home Assistant holds the link, phone apps can't connect to the adapter. Disable the integration entry to free it.
+
+## Security
+
+- **Read-only.** The integration only reads Mode 01 live data and the adapter voltage. It never clears codes, writes to the ECU or sends commands that change the vehicle.
+- **Nothing secret is stored.** The config entry holds the adapter's Bluetooth address and model only. No passwords, tokens or cloud accounts.
+- **Cheap ELM327 clones are open to anyone nearby.** Many stay discoverable and use a fixed PIN such as `1234` or `0000`, so anyone in Bluetooth range can connect while the ignition is on. Unplug the adapter when the vehicle is parked somewhere public, or use one that only pairs after a button press (the OBDLink MX and MX+ do this).
 
 ## Troubleshooting
 
