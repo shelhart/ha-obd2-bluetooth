@@ -32,6 +32,7 @@ This integration talks to **Bluetooth Classic** adapters (the OBDLink MX and LX,
 | Fuel level, fuel rate | |
 | Intake manifold and barometric pressure, mass air flow | |
 | ECU voltage, run time since start | |
+| Odometer | |
 | Adapter connected | Diagnostic. |
 
 The integration asks the vehicle which readings it supports and only polls those. On vehicles with several control modules (engine and transmission), it merges every module's answer. Readings your vehicle doesn't report stay unavailable; disable them if you like.
