@@ -88,7 +88,7 @@ class ElmLink:
 
     async def supported_pids(self) -> set[int]:
         supported: set[int] = set()
-        for base in (0x00, 0x20, 0x40):
+        for base in (0x00, 0x20, 0x40, 0x60, 0x80, 0xA0):
             # First call may search protocols. Union every ECU's bitmap: which
             # module answers first varies between boots.
             answers = await self.query_all(base, timeout=10)

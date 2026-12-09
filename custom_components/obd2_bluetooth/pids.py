@@ -13,6 +13,8 @@ PROBE_PID = 0x0C
 def _ab(d: bytes) -> int:
     return d[0] * 256 + d[1]
 
+def _abcd(d: bytes) -> int:
+    return ((d[0] * 256 + d[1]) * 256 + d[2]) * 256 + d[3]
 
 PIDS: dict[int, Callable[[bytes], dict[str, Any]]] = {
     0x01: lambda d: {"check_engine": bool(d[0] & 0x80), "dtc_count": d[0] & 0x7F},
@@ -31,6 +33,7 @@ PIDS: dict[int, Callable[[bytes], dict[str, Any]]] = {
     0x46: lambda d: {"ambient_temp": d[0] - 40},
     0x5C: lambda d: {"oil_temp": d[0] - 40},
     0x5E: lambda d: {"fuel_rate": round(_ab(d) / 20, 2)},
+    0xA6: lambda d: {"odometer": round(_abcd(d) / 10, 1)},
 }
 
 
@@ -46,7 +49,7 @@ def decode(pid: int, data: bytes) -> dict[str, Any]:
 
 
 def parse_support_bitmap(base: int, data: bytes) -> set[int]:
-    """Decode a 0x00/0x20/0x40 'PIDs supported' bitmap."""
+    """Decode a 0x00/0x20/0x40/0x60/0x80/0xA0 'PIDs supported' bitmap."""
     if len(data) < 4:
         return set()
     bits = int.from_bytes(data[:4], "big")
