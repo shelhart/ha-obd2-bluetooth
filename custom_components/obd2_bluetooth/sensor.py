@@ -97,7 +97,7 @@ SENSORS: tuple[SensorEntityDescription, ...] = (
         state_class=M, entity_category=EntityCategory.DIAGNOSTIC,
     ),
     SensorEntityDescription(
-        key='odometer', name="Odometer",
+        key='odometer', name="Odometer", icon="mdi:counter",
         device_class=SensorDeviceClass.DISTANCE,
         native_unit_of_measurement=UnitOfLength.KILOMETERS,
         state_class=M, suggested_display_precision=1,
